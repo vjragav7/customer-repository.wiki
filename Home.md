@@ -38,7 +38,7 @@ or
 
 ## Accessing the Rest API
 
-The Rest API is based on HATEOAS and returns content in HAL format. To access the api,
+The Rest API is based on [HATEOAS](https://en.wikipedia.org/wiki/HATEOAS) and returns content in [HAL](http://stateless.co/hal_specification.html) format. To access the api,
 
 ### Create Customer
 

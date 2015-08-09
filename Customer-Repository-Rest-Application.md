@@ -1,6 +1,5 @@
 
 A Rest application which exposes CRUD operations for a Customer entity.
-
 # Frameworks
 
 This application has been built using Spring Data JPA and Spring Boot, where exposing Restful data repositories is just a matter of defining the entity and having a repository interface. Spring Data takes care of generating the related CRUD operations for the entity and is available for use.

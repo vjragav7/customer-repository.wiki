@@ -8,8 +8,6 @@ This application has been built using Spring Data JPA and Spring Boot, where exp
 
 Spring Boot gives us the capability to run a web application without the need for creating a war file and having a web server. This has tomcat embedded within and hence is by itself a standalone application which can be executed anywhere.
 
-
-
 # Database
 
 The application uses the default configuration, which uses H2, which is a in-memory database. Everytime the application is restarted, the data is cleaned up as spring data wipes out the entire database.
@@ -40,17 +38,50 @@ or
 
 ## Accessing the Rest API
 
-The Rest API is based on HATEOAS and returns content in HAL format. To access the api, if you have curl,
-in the command prompt execute
+The Rest API is based on HATEOAS and returns content in HAL format. To access the api,
+
+### Create Customer
+
+`curl -i -X POST -H "Content-Type:application/json" -d '{  "firstName" : "Scott",  "lastName" : "Hodder" ,"address" :"Auckland","telephoneNumber":"0210443424"}' http://localhost:8080/customers/`
+
+### Retrieve a Customer
+
+To retrieve a customer with customer id=1, execute
+
+`curl http://localhost:8080/customers/1`
+
+and if you have a customer with id =1, the response will be something like below.
+
+`{`
+  `"firstName" : "Scott",`
+  `"lastName" : "Hodder",`
+  `"address" : "Auckland",`
+  `"telephoneNumber" : "0210443424",`
+  `"_links" : {`
+    `"self" : {`
+      `"href" : "http://localhost:8080/customers/1"`
+    `}`
+  `}`
+`}`
+ 
+### List all Customers
+
+This should return the list of customers in the system. If this is the first time you are executing the application,there will be no customers. 
 
 `curl http://localhost:8080/customers`
 
-This should return the list of customers in the system. If this is the first time you are executing the application,
-there will be no customers. 
+### Update Customer
 
-To add customers, you can execute the below command:
+To update the customer details, fire a PUT request with updated customer details. In the example below, we are updating the details of a customer with id=1. 
 
-`curl -i -X POST -H "Content-Type:application/json" -d '{  "firstName" : "Scott",  "lastName" : "Hodder" ,"address" :"Auckland","telephoneNumber":"0210443424"}' http://localhost:8080/customers/`
+``curl -i -X PUT -H "Content-Type:application/json" -d '{  "firstName" : "Scott",  "lastName" : "Hodder" ,"address" :"Auckland","telephoneNumber":"0210243424"}' http://localhost:8080/customers/1``
+
+### Delete Customer
+To delete a customer with id=1, execute 
+
+`curl -i -X DELETE  http://localhost:8080/customers/1`
+
+
 
 ## Running the cucumber tests
 
@@ -60,4 +91,3 @@ After running the application and ensuring that it has launched successfully, to
 
 ### Cucumber Reports
 The cucumber test reports can be viewed from `target/cucumber/index.hmtl`
-
